@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Boss Electricals Workshop</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #101010;
+    color: white;
+}
+
+header {
+    background: #181818;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ffc400;
+}
+
+.logo {
+    color: #ffc400;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px;
+    background: linear-gradient(135deg,#202020,#080808);
+}
+
+.hero h1 {
+    font-size: 34px;
+    color: #ffc400;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #ddd;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    background: #ffc400;
+    color: black;
+    padding: 14px 25px;
+    margin-top: 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #ffc400;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.card {
+    background: #202020;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #444;
+}
+
+.card h3 {
+    color: #ffc400;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.highlight {
+    background: #ffc400;
+    color: black;
+    padding: 40px 20px;
+}
+
+.highlight h2 {
+    color: black;
+}
+
+.highlight p {
+    line-height: 1.8;
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+    display: grid;
+    gap: 14px;
+}
+
+input, select, textarea {
+    padding: 14px;
+    border-radius: 6px;
+    border: none;
+    width: 100%;
+    font-size: 15px;
+}
+
+button {
+    background: #ffc400;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+footer {
+    background: #080808;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚡ MINI BOSS</div>
+    <div>ELECTRICALS</div>
+</header>
+
+<div class="hero">
+    <h1>MINI BOSS ELECTRICALS</h1>
+    <p>50+ Years of Experience</p>
+    <p>Professional Motor Winding & Electrical Repairing</p>
+    <a href="#booking" class="btn">BOOK A SERVICE</a>
+</div>
+
+<section>
+    <h2>Our Services</h2>
+
+    <div class="services">
+
+        <div class="card">
+            <h3>⚡ Motor Winding</h3>
+            <p>All types of motor winding.<br>
+            Single Phase & Three Phase.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔧 Pump Repair</h3>
+            <p>Water Pump & Submersible Pump Repairing.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌀 Cooler & Fan</h3>
+            <p>Cooler and Fan Repairing Services.</p>
+        </div>
+
+        <div class="card">
+            <h3>🚚 Pick & Drop</h3>
+            <p>Home Pickup and Delivery Service Available.</p>
+        </div>
+
+    </div>
+</section>
+
+<div class="highlight">
+    <h2>50+ Years of Trust</h2>
+    <p>
+        Experienced Workmanship<br>
+        Quality Testing<br>
+        Reliable Repairing<br>
+        Customer Satisfaction
+    </p>
+</div>
+
+<section>
+    <h2>Pick & Drop Service</h2>
+    <p>
+        Free Pickup Within 5 KM.<br>
+        Additional Charges Beyond 5 KM.<br>
+        Service Available in Agra.
+    </p>
+</section>
+
+<section id="booking">
+    <h2>Book Your Service</h2>
+
+    <form id="bookingForm">
+
+        <input type="text" id="name"
+        placeholder="Your Name" required>
+
+        <input type="tel" id="phone"
+        placeholder="Mobile Number" required>
+
+        <select id="equipment" required>
+            <option value="">Select Equipment</option>
+            <option>Motor</option>
+            <option>Submersible Pump</option>
+            <option>Water Pump</option>
+            <option>Cooler</option>
+            <option>Fan</option>
+        </select>
+
+        <textarea id="problem"
+        placeholder="Describe Your Problem"
+        required></textarea>
+
+        <textarea id="address"
+        placeholder="Pickup Address in Agra"
+        required></textarea>
+
+        <button type="submit">SUBMIT BOOKING</button>
+
+    </form>
+</section>
+
+<footer>
+    <h3>MINI BOSS ELECTRICALS WORKSHOP</h3>
+    Jagdishpura, Agra<br>
+    50+ Years of Experience<br>
+    © 2026 Mini Boss Electricals
+</footer>
+
+<script>
+document.getElementById("bookingForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const message =
+    "New Service Booking%0A" +
+    "Name: " + encodeURIComponent(document.getElementById("name").value) + "%0A" +
+    "Phone: " + encodeURIComponent(document.getElementById("phone").value) + "%0A" +
+    "Equipment: " + encodeURIComponent(document.getElementById("equipment").value) + "%0A" +
+    "Problem: " + encodeURIComponent(document.getElementById("problem").value) + "%0A" +
+    "Address: " + encodeURIComponent(document.getElementById("address").value);
+
+    alert("Website design ready! WhatsApp number will be connected next.");
+
+});
+</script>
+
+</body>
+</html>
