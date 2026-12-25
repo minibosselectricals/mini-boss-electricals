@@ -253,18 +253,30 @@ document.getElementById("bookingForm")
 
     e.preventDefault();
 
-    const message =
-    "New Service Booking%0A" +
-    "Name: " + encodeURIComponent(document.getElementById("name").value) + "%0A" +
-    "Phone: " + encodeURIComponent(document.getElementById("phone").value) + "%0A" +
-    "Equipment: " + encodeURIComponent(document.getElementById("equipment").value) + "%0A" +
-    "Problem: " + encodeURIComponent(document.getElementById("problem").value) + "%0A" +
-    "Address: " + encodeURIComponent(document.getElementById("address").value);
+    const shopNumber = "919897712056";
 
-    alert("Website design ready! WhatsApp number will be connected next.");
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const equipment = document.getElementById("equipment").value;
+    const problem = document.getElementById("problem").value;
+    const address = document.getElementById("address").value;
+
+    const message =
+`⚡ NEW SERVICE BOOKING
+MINI BOSS ELECTRICALS
+
+Name: ${name}
+Customer Phone: ${phone}
+Equipment: ${equipment}
+Problem: ${problem}
+Pickup Address: ${address}`;
+
+    const url = "https://wa.me/" + shopNumber +
+    "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
 
 });
 </script>
-
 </body>
 </html>
